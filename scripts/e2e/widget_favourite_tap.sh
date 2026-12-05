@@ -68,6 +68,10 @@ adb shell pm grant $PKG android.permission.ACCESS_FINE_LOCATION
 adb shell pm grant $PKG android.permission.ACCESS_COARSE_LOCATION
 adb logcat -c
 adb emu geo fix -0.1276 51.5072 >/dev/null
+# Forget the widget's saved favourites, so the wait below sees this run's, not a stale list
+# (another script may have left different places with coordinates).
+adb shell am force-stop $PKG
+adb shell run-as $PKG sed -i '/name="favourites"/d' shared_prefs/vane_widget.xml 2>/dev/null || true
 start_vane -S
 i=0
 until widget_favourites | grep -q '"latitude"'; do
