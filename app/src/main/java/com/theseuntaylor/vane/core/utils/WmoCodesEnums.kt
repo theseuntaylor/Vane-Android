@@ -13,6 +13,8 @@ enum class WmoCodes(val code: Int, @StringRes val description: Int) {
     LIGHT_DRIZZLE(51, R.string.wmo_light_drizzle),
     MODERATE_DRIZZLE(53, R.string.wmo_moderate_drizzle),
     DENSE_DRIZZLE(55, R.string.wmo_dense_drizzle),
+    LIGHT_FREEZING_DRIZZLE(56, R.string.wmo_light_freezing_drizzle),
+    DENSE_FREEZING_DRIZZLE(57, R.string.wmo_dense_freezing_drizzle),
     SLIGHT_RAIN(61, R.string.wmo_slight_rain),
     MODERATE_RAIN(63, R.string.wmo_moderate_rain),
     HEAVY_RAIN(65, R.string.wmo_heavy_rain),

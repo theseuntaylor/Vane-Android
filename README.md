@@ -99,6 +99,12 @@ scripts/e2e/home_offline.sh emulator-5554
 
 Set `APK=<path>` on the app scripts to test another build.
 
+Unit tests cover the pure logic (unit conversion, time formatting, error messages, WMO codes, the rain and snow check and the widget's saved forecast). They run on the JVM, with no emulator:
+
+```bash
+./gradlew :app:testDebugUnitTest
+```
+
 ## Release
 
 Pushing a version tag such as `v1.2.0` runs `.github/workflows/release.yml`. It builds a signed bundle, uploads it to the Play production track, and commits the new version to `master`. It needs these repository secrets: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD` and `SERVICE_ACCOUNT_JSON`.
