@@ -88,6 +88,7 @@ scripts/e2e/home_offline.sh emulator-5554
 | `navigation_appearance.sh` | Bottom navigation, and the light/dark setting surviving a restart |
 | `add_favourite.sh` | A new favourite shows at once and after a restart |
 | `weather_backdrop.sh` | Home's background matches the weather and time of day (checked against Open-Meteo) |
+| `manage_favourites.sh` | Moving, renaming and deleting favourites (with Undo), and upgrading from an older database |
 | `units.sh` | Units chosen in Settings change Home and survive a restart |
 | `rain_alerts.sh` | Rain and snow alerts against canned forecasts |
 | `widget_offline.sh` | The widget with the app closed and offline |
