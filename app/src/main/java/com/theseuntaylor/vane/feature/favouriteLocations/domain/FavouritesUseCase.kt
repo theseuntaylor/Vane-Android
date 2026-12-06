@@ -14,10 +14,9 @@ class FavouritesUseCase @Inject constructor(
     @param:Named(AppConstants.DEFAULT_DISPATCHER) private val defaultDispatcher: CoroutineDispatcher,
 ) {
 
-    suspend fun invokeSaveNewFavouriteLocation(address: Address) {
-        withContext(defaultDispatcher) {
-            repository.addNewFavouriteLocation(address = address)
-        }
+    /** Saves [address] as a favourite; false if it was already one. */
+    suspend fun invokeSaveNewFavouriteLocation(address: Address): Boolean = withContext(defaultDispatcher) {
+        repository.addNewFavouriteLocation(address = address)
     }
 
     suspend fun delete(place: FavouriteLocationsEntity) = withContext(defaultDispatcher) {

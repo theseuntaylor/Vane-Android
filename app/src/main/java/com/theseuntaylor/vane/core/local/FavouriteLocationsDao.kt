@@ -12,11 +12,19 @@ interface FavouriteLocationsDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun addFavouriteLocations(newLocation: FavouriteLocationsEntity)
 
-    /** Adds a place at the end of the list (or moves it there if it's already saved). */
+    /**
+     * Adds a place at the end of the list. Returns false, changing nothing, if a place at the same
+     * coordinates is already saved: replacing it would lose its name and its place in the list.
+     */
     @Transaction
-    suspend fun addAtEnd(newLocation: FavouriteLocationsEntity) {
+    suspend fun addAtEnd(newLocation: FavouriteLocationsEntity): Boolean {
+        if (findByCoordinates(newLocation.latitude, newLocation.longitude) != null) return false
         addFavouriteLocations(newLocation.copy(position = nextPosition()))
+        return true
     }
+
+    @Query("SELECT * FROM favouriteLocationsEntity WHERE latitude = :latitude AND longitude = :longitude LIMIT 1")
+    suspend fun findByCoordinates(latitude: Double, longitude: Double): FavouriteLocationsEntity?
 
     @Query("SELECT COALESCE(MAX(position), -1) + 1 FROM favouriteLocationsEntity")
     suspend fun nextPosition(): Int
