@@ -22,6 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -36,7 +37,27 @@ fun AddFavouriteLocationScreen(
     modifier: Modifier = Modifier,
     viewModel: FavouriteLocationViewModel = hiltViewModel(),
     navController: NavController,
+    showMessage: (String) -> Unit,
 ) {
+    val resources = LocalResources.current
+    LaunchedEffect(viewModel) {
+        viewModel.addResults.collect { result ->
+            when (result) {
+                is AddFavouriteResult.Added ->
+                    showMessage(resources.getString(R.string.favourite_added, result.name))
+                is AddFavouriteResult.AlreadySaved ->
+                    showMessage(resources.getString(R.string.favourite_already_saved, result.name))
+                // Stay on the search so the user can try again.
+                is AddFavouriteResult.Failed ->
+                    showMessage(resources.getString(R.string.favourite_add_failed, result.name))
+            }
+            // The place is in the list now: show it there rather than inviting a second tap.
+            if (result !is AddFavouriteResult.Failed && navController.previousBackStackEntry != null) {
+                navController.navigateUp()
+            }
+        }
+    }
+
     Scaffold(
         topBar = {
             VaneAppBar(
