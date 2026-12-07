@@ -51,10 +51,12 @@ add_place() {
     # A search result reads "<address line>, <country code>", e.g. "Nairobi, Kenya, KE".
     wait_for "text=\"$1[^\"]*, [A-Z][A-Z]\"" 30 || { shot "search-$1"; fail "No search result for $1 (search-$1.png)"; }
     tap_node "text=\"$1[^\"]*, [A-Z][A-Z]\""
-    sleep 2
-    adb shell input keyevent BACK   # closes the keyboard
-    sleep 1
-    ui | grep -qE "$FAVOURITES_TITLE" || adb shell input keyevent BACK
+    # Current builds go back to Favourites by themselves; older ones (BASE_APK) stay on the search.
+    if ! wait_for "$FAVOURITES_TITLE" 5; then
+        adb shell input keyevent BACK   # closes the keyboard
+        sleep 1
+        ui | grep -qE "$FAVOURITES_TITLE" || adb shell input keyevent BACK
+    fi
     wait_for "text=\"$1\"" 30 || { shot "added-$1"; fail "$1 isn't on the Favourites tab after adding it (added-$1.png)"; }
 }
 # Opens the menu on the card $1 and taps the item $2.

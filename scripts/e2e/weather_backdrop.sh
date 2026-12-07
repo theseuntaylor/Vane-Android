@@ -131,10 +131,12 @@ sleep 2
 adb shell input text Tokyo
 wait_for 'text="Tokyo[^"]*, JP"' 30 || { shot 3-search; fail "No search result for Tokyo (3-search.png)"; }
 tap_node 'text="Tokyo[^"]*, JP"'
-sleep 2
-adb shell input keyevent BACK
-sleep 1
-ui | grep -qE 'text="Favourite Locations"' || adb shell input keyevent BACK
+# Current builds go back to Favourites by themselves; older ones stay on the search.
+if ! wait_for 'text="Favourite Locations"' 5; then
+    adb shell input keyevent BACK
+    sleep 1
+    ui | grep -qE 'text="Favourite Locations"' || adb shell input keyevent BACK
+fi
 wait_for 'text="Tokyo"' 30 || { shot 3-tokyo; fail "Tokyo isn't on the Favourites tab (3-tokyo.png)"; }
 tap_node 'text="Tokyo"'
 wait_for 'text="Today.s Hourly Forecast"' 30 || { shot 3-tokyo; fail "Tokyo's details didn't open (3-tokyo.png)"; }
