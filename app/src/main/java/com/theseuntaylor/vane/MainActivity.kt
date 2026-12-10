@@ -23,6 +23,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -72,6 +73,7 @@ import com.theseuntaylor.vane.core.backdrop.LocalWeatherBackdrop
 import com.theseuntaylor.vane.core.backdrop.WeatherBackdropState
 import com.theseuntaylor.vane.core.backdrop.weatherBackdrop
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalComposeUiApi::class)
 @AndroidEntryPoint
@@ -154,6 +156,7 @@ class MainActivity : ComponentActivity() {
 
                 val navController = rememberNavController()
                 val snackbarHostState = remember { SnackbarHostState() }
+                val messageScope = rememberCoroutineScope()
                 val appState = remember(navController) { VaneAppState(navController = navController) }
 
                 val modifier = Modifier
@@ -197,7 +200,13 @@ class MainActivity : ComponentActivity() {
                                     homeScreen()
                                     favouritesScreen(navController, favouritesViewModel, snackbarHostState)
                                     settingsScreen(navController)
-                                    addLocationScreen(navController = navController)
+                                    addLocationScreen(navController = navController, showMessage = { message ->
+                                        messageScope.launch {
+                                            // Replace, not queue behind, an older message such as a delete's Undo.
+                                            snackbarHostState.currentSnackbarData?.dismiss()
+                                            snackbarHostState.showSnackbar(message)
+                                        }
+                                    })
                                     licencesScreen(navController)
                                     detailedForecastScreen(
                                         modifier = modifier,

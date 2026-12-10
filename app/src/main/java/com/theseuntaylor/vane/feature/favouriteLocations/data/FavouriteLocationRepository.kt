@@ -9,10 +9,8 @@ import javax.inject.Inject
 class FavouriteLocationRepository @Inject constructor(
     private val locationsDao: FavouriteLocationsDao,
 ) {
-    /** Saves a place at the end of the list. */
-    suspend fun addNewFavouriteLocation(address: Address) {
-        locationsDao.addAtEnd(address.toEntity())
-    }
+    /** Saves a place at the end of the list; false if it was already saved. */
+    suspend fun addNewFavouriteLocation(address: Address): Boolean = locationsDao.addAtEnd(address.toEntity())
 
     suspend fun getFavouriteLocations() = locationsDao.getFavouriteLocations()
 

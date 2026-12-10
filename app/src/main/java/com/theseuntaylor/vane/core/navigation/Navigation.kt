@@ -58,9 +58,10 @@ fun NavGraphBuilder.detailedForecastScreen(
     }
 }
 
-fun NavGraphBuilder.addLocationScreen(navController: NavController) {
+/** [showMessage] must outlive this screen, which closes as soon as a place is added. */
+fun NavGraphBuilder.addLocationScreen(navController: NavController, showMessage: (String) -> Unit) {
     composable<AddFavouriteLocation> {
-        AddFavouriteLocationScreen(navController = navController)
+        AddFavouriteLocationScreen(navController = navController, showMessage = showMessage)
     }
 }
 

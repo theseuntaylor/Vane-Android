@@ -86,7 +86,7 @@ scripts/e2e/home_offline.sh emulator-5554
 | `home_states.sh` | Home recovers with "Try again" when location is off |
 | `location_permission.sh` | Location permission denials, Settings and approximate location |
 | `navigation_appearance.sh` | Bottom navigation, and the light/dark setting surviving a restart |
-| `add_favourite.sh` | A new favourite shows at once and after a restart |
+| `add_favourite.sh` | Adding a favourite confirms it and shows it at once and after a restart; adding it again changes nothing |
 | `weather_backdrop.sh` | Home's background matches the weather and time of day (checked against Open-Meteo) |
 | `manage_favourites.sh` | Moving, renaming and deleting favourites (with Undo), and upgrading from an older database |
 | `units.sh` | Units chosen in Settings change Home and survive a restart |

@@ -144,6 +144,9 @@
     <string name="favourite_delete">Delete</string>
     <string name="favourite_rename_title">Rename place</string>
     <string name="favourite_name_label">Name</string>
+    <string name="favourite_added">Added %1$s to your favourites</string>
+    <string name="favourite_already_saved">%1$s is already in your favourites</string>
+    <string name="favourite_add_failed">Couldn\'t add %1$s. Try again.</string>
     <string name="favourite_removed">Removed %1$s</string>
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
